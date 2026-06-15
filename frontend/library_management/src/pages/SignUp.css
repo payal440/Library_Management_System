@@ -1,0 +1,213 @@
+:root {
+  color-scheme: dark;
+}
+
+.signup-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.16), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(96, 165, 250, 0.18), transparent 20%),
+    #eef6ff;
+}
+
+.signup-card {
+  width: min(100%, 980px);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: #ffffff;
+  border-radius: 32px;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+
+.signup-hero {
+  padding: 3rem;
+  background: linear-gradient(180deg, #2563eb 0%, #60a5fa 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.signup-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+
+.signup-hero p {
+  margin: 0;
+  max-width: 38rem;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.75;
+}
+
+.feature-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-weight: 500;
+}
+
+.feature-list li::before {
+  content: '✓';
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.signup-form-panel {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.form-heading h2 {
+  margin: 0;
+  font-size: 2rem;
+  color: #0f172a;
+}
+
+.form-heading p {
+  margin: 0.5rem 0 0;
+  color: #475569;
+  line-height: 1.7;
+}
+
+.signup-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.signup-form label {
+  color: #475569;
+  font-weight: 600;
+}
+
+.signup-form input,
+.signup-form select {
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.signup-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #0f172a 50%),
+    linear-gradient(135deg, #0f172a 50%, transparent 50%);
+  background-position: calc(100% - 1rem) calc(50% - 0.25rem), calc(100% - 0.75rem) calc(50% - 0.25rem);
+  background-size: 0.45rem 0.45rem, 0.45rem 0.45rem;
+  background-repeat: no-repeat;
+  background-color: #f8fafc;
+}
+
+.signup-form select::-ms-expand {
+  display: none;
+}
+
+.signup-form input:focus,
+.signup-form select:focus {
+  border-color: rgba(37, 99, 235, 0.65);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.status-message {
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  font-weight: 600;
+}
+
+.status-message.error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.status-message.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.submit-button,
+.text-button {
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  border: none;
+  font-weight: 700;
+}
+
+.submit-button {
+  background: #2563eb;
+  color: white;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.submit-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.text-button {
+  background: transparent;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.signin-hint {
+  margin: 0;
+  color: #475569;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 860px) {
+  .signup-card {
+    grid-template-columns: 1fr;
+  }
+
+  .signup-hero,
+  .signup-form-panel {
+    padding: 2rem;
+  }
+
+  .signup-hero {
+    border-radius: 32px 32px 0 0;
+  }
+}

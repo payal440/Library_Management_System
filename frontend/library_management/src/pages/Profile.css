@@ -1,0 +1,123 @@
+.profile-page {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: #f4f8fc;
+}
+
+.profile-card {
+  width: min(760px, 100%);
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(8, 32, 67, 0.08);
+  padding: 2.2rem 2rem;
+  color: #12263f;
+}
+
+.profile-card h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.profile-text {
+  margin: 1rem 0 1.75rem;
+  color: #4a6178;
+  line-height: 1.7;
+}
+
+.profile-details {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.profile-detail-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  background: #f7fbff;
+  border-radius: 1rem;
+  border: 1px solid #e4eff9;
+}
+
+.borrowed-section {
+  margin-top: 1.75rem;
+}
+
+.borrowed-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.borrowed-table-wrap {
+  overflow-x: auto;
+}
+
+.borrowed-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 100%;
+}
+
+.borrowed-table th,
+.borrowed-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #e4eff9;
+}
+
+.borrowed-table th {
+  background: #f7fbff;
+  color: #2d4a6f;
+  font-weight: 700;
+}
+
+.borrowed-table tbody tr:hover {
+  background: #f4f8fc;
+}
+
+.return-status {
+  color: #718096;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #324a65;
+}
+
+.detail-value {
+  color: #556f8f;
+}
+
+.btn-back {
+  background: #2b6cb0;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  gap: 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.btn-back:hover {
+  background: #265a9d;
+}
+.btn-return-profile,
+.btn-cancel-reserve-profile {
+  background-color: #2b6cb0;
+  color: #ffffff;
+  padding: 8px 14px;
+  border: 1px solid #2b6cb0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-return-profile:hover,
+.btn-cancel-reserve-profile:hover {
+  background-color: #255a92;
+}

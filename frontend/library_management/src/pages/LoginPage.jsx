@@ -44,12 +44,16 @@ function LoginPage() {
         email: data.email,
         password: data.password,
       });
+
       const role =
         response?.role ||
         response?.user?.role ||
         response?.roleName ||
         response?.data?.role ||
+        response?.data?.user?.role ||
+        response?.data?.user?.roleName ||
         "";
+
       const token =
         response?.token ||
         response?.accessToken ||
@@ -79,9 +83,12 @@ function LoginPage() {
         localStorage.setItem("userId", userId);
       }
 
+      const normalizedRole = String(role || "").toLowerCase();
+      const destination = normalizedRole === "admin" ? "/admin" : "/books";
+
       setMessage("Login successful.");
       console.log("Login success", response);
-      navigate("/books"); // Redirect to book list page on successful login
+      navigate(destination, { replace: true });
     } catch (err) {
       setError(
         err.response?.data?.message ||

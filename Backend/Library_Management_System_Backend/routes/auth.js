@@ -16,11 +16,10 @@ authRouter.post("/signup", async (req, res) => {
       password,
       stream,
       class: userClass,
-      role,
     } = req.body || {};
 
-    const signupEmail = email || emailId;
-    const signupUsername = username || userName;
+    const signupEmail = (email || emailId || "").trim().toLowerCase();
+    const signupUsername = (username || userName || "").trim();
 
     if(!name.trim()){
         return res.status(400).json({ message: "Name is required" });
@@ -38,13 +37,14 @@ authRouter.post("/signup", async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const newUser = new User({
-      name,
+      name: name.trim(),
       username: signupUsername,
       email: signupEmail,
+      emailId: signupEmail,
       password: hashedPassword,
       stream,
       class: userClass,
-      role: role === "admin" ? "admin" : "user",
+      role: "user",
     });
 
     await newUser.save();
@@ -78,7 +78,7 @@ authRouter.post("/signup", async (req, res) => {
 authRouter.post("/login", async (req, res) => {
   try {
     const { email, emailId, password } = req.body || {};
-    const loginEmail = email || emailId;
+    const loginEmail = (email || emailId || "").trim().toLowerCase();
 
     if (!loginEmail || !password) {
       return res
@@ -87,7 +87,7 @@ authRouter.post("/login", async (req, res) => {
     }
 
     const user = await User.findOne({
-      $or: [{ email: loginEmail }, { emailId: loginEmail }],
+      $or: [{ email: loginEmail }, { emailId: loginEmail }, { username: loginEmail }],
     });
     if (!user) {
       throw new Error("Invalid credentials");
@@ -115,6 +115,56 @@ authRouter.post("/login", async (req, res) => {
     });
   } catch (err) {
     res.status(400).json({ message: err.message });
+  }
+});
+
+authRouter.post("/create-admin", async (req, res) => {
+  try {
+    const { name, username, email, password } = req.body || {};
+
+    if (!name?.trim() || !username?.trim() || !email?.trim() || !password?.trim()) {
+      return res.status(400).json({ message: "Name, username, email and password are required" });
+    }
+
+    const existingAdmin = await User.findOne({ role: "admin" });
+    if (existingAdmin) {
+      return res.status(409).json({
+        message: "Admin account already exists. Use the existing admin email to log in.",
+      });
+    }
+
+    const existingUser = await User.findOne({
+      $or: [{ email }, { username }],
+    });
+
+    if (existingUser) {
+      return res.status(409).json({
+        message: "Email or username already exists",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const adminUser = await User.create({
+      name: name.trim(),
+      username: username.trim(),
+      email: email.trim(),
+      password: hashedPassword,
+      role: "admin",
+    });
+
+    res.status(201).json({
+      message: "Admin account created successfully",
+      user: {
+        id: adminUser._id,
+        name: adminUser.name,
+        email: adminUser.email,
+        role: adminUser.role,
+      },
+    });
+  } catch (err) {
+    console.error("Create admin error:", err);
+    res.status(500).json({ message: "Failed to create admin account", error: err.message });
   }
 });
 

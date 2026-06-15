@@ -22,6 +22,15 @@ function App() {
         }
       />
       <Route
+        path="/admin"
+        element={
+          <>
+            <Navbar />
+            <BookList />
+          </>
+        }
+      />
+      <Route
         path="/profile"
         element={
           <>

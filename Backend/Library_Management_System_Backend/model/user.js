@@ -20,15 +20,24 @@ const userSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    unique: ["email is required",true],
+    unique: true,
     sparse: true,
+    lowercase: true,
+    trim: true,
+    match: [/^\S+@\S+\.\S+$/, "Invalid email format"],
+  },
+  emailId: {
+    type: String,
+    unique: true,
+    sparse: true,
+    lowercase: true,
+    trim: true,
     match: [/^\S+@\S+\.\S+$/, "Invalid email format"],
   },
 
   password: {
     type: String,
     required: ["password is required",true],
-    minlength: [6, "Password must be at least 6 characters"],
   },
   stream: {
     type: String,
